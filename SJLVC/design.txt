@@ -1,0 +1,102 @@
+기계어 파일
+1. 101010101...
+2. 3F 45 32 ...
+
+
+
+프로그램 진행 방식.
+1. object code(입력 값)를 Object code Memory에 넣는다.
+2. 레지스터 값을 초기화한다. (예시 : RIP는 0으로, RSP도 ~로 등등)
+3. RIP에 있는 명령어를 IR로 가져오면서 무한반복.
+4. 다 끝나면 함수 영역에 있는 int main()을 실행.
+
+기계어
+<CPU>
+1. ALU
+    - 가산기
+    - 제어연산(AND, OR, NOT, XOR)
+2. CU
+3. Register
+    - VAR1
+    - VAR2
+    - VAR3
+    - VAR4
+    - VAR5
+    - VAR6
+    - VAR7
+    - VAR8
+    - RETR
+    - RIP -> 현재 명령어의 주소
+    - RSP -> 스택의 주소
+    - RBP
+    - IR -> 현재 명령어
+    - ZF, CF, SF, OF
+<BUS>
+1. Bus
+
+<MEMORY>
+1. Memory
+    -Stack
+    -Text
+    -Data
+    -Heap(이건 아직 구현 x)
+-> 메모리 크기 : 0xffffff
+Text : 0x00000000~0x003fffff
+Data : 0x00400000~0x005fffff
+Stack : 0x00600000~0x00ffffff
+
+기본 명령어
+MOV R R
+MOV C R
+
+LOAD M R
+
+STORE R M
+STORE C M
+
+JMP M
+JE M
+JL M
+JG M
+JNE M
+
+ADD R R
+ADD C R
+ADD R C
+ADD C C
+
+OR R R
+NOT R
+AND R R
+XOR R R
+OR R C
+AND R C
+XOR R C
+OR C C
+NOT C
+AND C C
+XOR C C
+
+SHL R C
+
+응용 명령어
+SUB R R
+SUB C R
+SUB R C
+SUB C C
+
+CMP R R
+CMP R C
+CMP C R
+CMP C C
+
+PUSH R
+POP R
+CALL M
+RET
+
+MUL ...
+DIV ...
+REST ...
+
+사칙연산은 ALU에서 처리. (나중에는 곱셈 뺄셈 로직을 따로 두기)

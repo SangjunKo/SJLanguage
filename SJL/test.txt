@@ -1,0 +1,11 @@
+if (x == 3) int f(int x, int y, int z, string k) {
+    int x;
+    int y;
+    string kaj;
+    return 3;
+} else {
+    if (x == y) {
+        int k;
+        k = 3;
+    }
+}
